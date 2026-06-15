@@ -3,7 +3,7 @@
   --text-color: black;
 }
 
-.dark-mode {
+html.dark-mode {
   --bg-color: black;
   --text-color: white;
 }
