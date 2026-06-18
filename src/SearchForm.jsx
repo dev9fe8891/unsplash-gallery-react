@@ -1,8 +1,12 @@
-function SearchForm({ setSearchTerms }) {
+import { useAppContext } from "./context";
+
+function SearchForm() {
+  const { setSearchTerms } = useAppContext();
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const query = e.target.elements.query.value;
+    const query = e.target.elements.query.value.trim();
 
     if (!query) return;
 

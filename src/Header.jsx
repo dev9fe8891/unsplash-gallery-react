@@ -1,4 +1,3 @@
-import { memo } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 function Header() {
@@ -10,4 +9,4 @@ function Header() {
   );
 }
 
-export default memo(Header);
+export default Header;
