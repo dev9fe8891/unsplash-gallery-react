@@ -1,4 +1,4 @@
-function SearchForm({ fetchPhotos }) {
+function SearchForm({ setSearchTerms }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -6,7 +6,7 @@ function SearchForm({ fetchPhotos }) {
 
     if (!query) return;
 
-    fetchPhotos(query);
+    setSearchTerms(query);
   };
 
   return (

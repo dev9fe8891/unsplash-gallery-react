@@ -1,29 +1,17 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { BsFillSunFill, BsFillMoonFill } from "react-icons/bs";
 import SearchForm from "./SearchForm";
+import Header from "./Header";
+import PhotoGallery from "./PhotoGallery";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const stored = localStorage.getItem("dark-mode");
+  const [searchTerms, setSearchTerms] = useState("cat");
 
-    if (stored !== null) {
-      return stored === "true";
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
-  const [photos, setPhotos] = useState(null);
+  const [photos, setPhotos] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark-mode", isDarkMode);
-    localStorage.setItem("dark-mode", isDarkMode);
-  }, [isDarkMode]);
-
-  const fetchPhotos = async (query) => {
+  const fetchPhotos = async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -33,7 +21,7 @@ function App() {
         {
           params: {
             client_id: import.meta.env.VITE_ACCESS_KEY,
-            query,
+            query: searchTerms,
           },
         },
       );
@@ -50,32 +38,21 @@ function App() {
   };
 
   useEffect(() => {
-    fetchPhotos("cat");
-  }, []);
-
-  let content;
-
-  if (isLoading) {
-    content = <div>Loading...</div>;
-  } else if (error) {
-    content = <div>Error: {error}</div>;
-  } else {
-    content = photos.map(({ alt_description, id, urls: { regular } }) => (
-      <img key={id} src={regular} alt={alt_description} />
-    ));
-  }
+    fetchPhotos();
+  }, [searchTerms]);
 
   return (
     <>
-      <button onClick={() => setIsDarkMode(!isDarkMode)}>
-        {isDarkMode ? <BsFillSunFill /> : <BsFillMoonFill />}
-      </button>
+      <Header />
 
-      <div>Unsplash Gallery</div>
+      <SearchForm setSearchTerms={setSearchTerms} />
 
-      <SearchForm fetchPhotos={fetchPhotos} />
-
-      {content}
+      <PhotoGallery
+        photos={photos}
+        isLoading={isLoading}
+        error={error}
+        fetchPhotos={fetchPhotos}
+      />
     </>
   );
 }
